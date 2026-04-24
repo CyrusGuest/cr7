@@ -1,5 +1,40 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useEffect, useState, useRef } from 'react'
+import { CONTRACT_ADDRESS } from '../constants'
+
+function ContractPill() {
+  const [copied, setCopied] = useState(false)
+  const handleCopy = () => {
+    navigator.clipboard.writeText(CONTRACT_ADDRESS)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+  return (
+    <button
+      onClick={handleCopy}
+      className="group inline-flex items-center gap-2.5 max-w-full gradient-border bg-cr7-dark/40 hover:bg-cr7-dark/70 rounded-lg px-3.5 py-2 transition-colors duration-300"
+    >
+      <span className="text-[9px] sm:text-[10px] text-cr7-text-secondary/40 uppercase tracking-[0.3em] font-medium shrink-0">
+        CA
+      </span>
+      <span className="w-px h-3 bg-cr7-gold/20 shrink-0" />
+      <code className="text-cr7-gold/70 text-[11px] sm:text-xs font-mono truncate">
+        {CONTRACT_ADDRESS}
+      </code>
+      <span className="text-cr7-text-secondary/30 group-hover:text-cr7-gold/60 transition-colors shrink-0">
+        {copied ? (
+          <svg className="w-3.5 h-3.5 text-cr7-gold/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+          </svg>
+        ) : (
+          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        )}
+      </span>
+    </button>
+  )
+}
 
 function CountdownUnit({ value, label }) {
   return (
@@ -272,6 +307,16 @@ export default function Hero() {
           >
             The Legacy
           </motion.a>
+        </motion.div>
+
+        {/* Contract address pill */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 1.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+          className="mt-8 md:mt-10 flex justify-center px-4"
+        >
+          <ContractPill />
         </motion.div>
       </motion.div>
 

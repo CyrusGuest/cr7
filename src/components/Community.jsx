@@ -1,11 +1,12 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { TWITTER_HANDLE, TWITTER_URL } from '../constants'
 
 const socials = [
   {
     name: 'Twitter / X',
-    handle: '@cr7thelastdance',
-    href: 'https://twitter.com/cr7thelastdance',
+    handle: TWITTER_HANDLE,
+    href: TWITTER_URL,
     icon: (
       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />

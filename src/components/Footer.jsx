@@ -1,4 +1,14 @@
+import { useState } from 'react'
+import { CONTRACT_ADDRESS } from '../constants'
+
 export default function Footer() {
+  const [copied, setCopied] = useState(false)
+  const handleCopy = () => {
+    navigator.clipboard.writeText(CONTRACT_ADDRESS)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
   const links = [
     { label: 'Legacy', href: '#legacy' },
     { label: 'Archive', href: '#vault' },
@@ -43,6 +53,32 @@ export default function Footer() {
                 </a>
               ))}
             </nav>
+          </div>
+
+          {/* Contract address */}
+          <div className="mb-10">
+            <span className="text-[9px] text-cr7-text-secondary/25 uppercase tracking-[0.4em] font-medium block mb-3">
+              Contract Address
+            </span>
+            <button
+              onClick={handleCopy}
+              className="group inline-flex items-center gap-3 gradient-border bg-cr7-dark/40 rounded-lg px-4 py-2.5 hover:bg-cr7-dark/70 transition-colors duration-300 max-w-full"
+            >
+              <code className="text-cr7-gold/60 text-[11px] sm:text-xs font-mono truncate">
+                {CONTRACT_ADDRESS}
+              </code>
+              <span className="text-cr7-text-secondary/30 group-hover:text-cr7-gold/50 transition-colors shrink-0">
+                {copied ? (
+                  <svg className="w-3.5 h-3.5 text-cr7-gold/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                ) : (
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                )}
+              </span>
+            </button>
           </div>
 
           {/* Divider */}

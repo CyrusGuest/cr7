@@ -1,5 +1,6 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
+import { CONTRACT_ADDRESS } from '../constants'
 
 const steps = [
   {
@@ -79,8 +80,6 @@ function StepItem({ step, index }) {
     </motion.div>
   )
 }
-
-const CONTRACT_ADDRESS = 'XGbMLzy8r7iJN96huatiyv3VtJ3o1VYjpVzSz7Zpump'
 
 export default function HowToBuy() {
   const headingRef = useRef(null)
