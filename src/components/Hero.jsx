@@ -129,7 +129,7 @@ export default function Hero() {
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.15])
   const watermarkX = useTransform(scrollYProgress, [0, 1], [0, -80])
 
-  const countdown = useCountdown('2026-06-11T00:00:00')
+  const countdown = useCountdown('2026-06-18T00:00:00')
 
   return (
     <section
